@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>هدية لأجمل نغوم</title>
+<style>
+body {
+    margin:0;
+    font-family: 'Arial', sans-serif;
+    background: #ffc0cb;
+    overflow: hidden;
+    color: #fff;
+    text-align: center;
+}
+
+/* ===== الصفحة الأولية ===== */
+#startScreen {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.floating-heart-bg {
+    position: absolute;
+    font-size: 20px;
+    animation: floatBg 6s linear infinite;
+    opacity:0.6;
+}
+
+@keyframes floatBg {
+    0% {transform: translateY(100vh);}
+    100% {transform: translateY(-10vh);}
+}
+
+#startScreen h1 {
+    font-size: 36px;
+    margin-bottom: 30px;
+    line-height:1.4;
+}
+
+.start-btn {
+    padding: 15px 40px;
+    font-size: 24px;
+    border: none;
+    border-radius: 30px;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 5px;
+}
+
+.start-btn:hover { background:#ff1e50; transform: scale(1.05); }
+
+#noBtn { position: relative; }
+
+/* ===== المحتوى الرئيسي ===== */
+#mainContent { display:none; position:relative; }
+#mainContent h1 { font-size:40px; margin-top:40px; }
+.counter {
+    font-size:22px;
+    margin:20px 0;
+    background: rgba(0,0,0,0.2);
+    display:inline-block;
+    padding:15px 25px;
+    border-radius:15px;
+}
+.game { margin-top:40px; }
+
+.heart {
+    font-size:60px;
+    cursor:pointer;
+    margin:0 15px;
+    transition: transform 0.3s;
+}
+
+.heart:hover { transform: scale(1.3); }
+.message { margin-top:30px; font-size:26px; display:none; }
+
+/* ===== كارت الرسائل ===== */
+.card {
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background: rgba(0,0,0,0.5); /* شفافية داكنة */
+    padding: 30px 40px;
+    border-radius:25px;
+    max-width:500px;
+    font-size:22px;
+    line-height:1.5;
+    display:none;
+    text-align:center;
+    z-index:1000;
+}
+
+.closeCard {
+    position:absolute;
+    top:10px;
+    right:15px;
+    cursor:pointer;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.highlight { font-size:36px; color:#fff; text-shadow:0 0 8px #000; display:block; margin-top:10px; }
+
+/* ===== أنيميشن القلوب ===== */
+.floating-heart {
+    position:absolute;
+    bottom:-20px;
+    font-size:20px;
+    animation: floatUp 6s linear infinite;
+    opacity:0.7;
+}
+
+@keyframes floatUp { from{transform:translateY(0);opacity:1;} to{transform:translateY(-100vh);opacity:0;} }
+
+</style>
+</head>
+<body>
+
+<!-- الصفحة الأولية -->
+<div id="startScreen">
+    <h1>هدية لأجمل نغوم في الدنيا<br>هدية للي محلّية عليّا الدنيا ♥️</h1>
+    <div>بس الأول ممكن تجاوبي على السؤال ده 👀<br>بتحبيني؟</div>
+    <div>
+        <button class="start-btn" id="yesBtn">آه طبعًا</button>
+        <button class="start-btn" id="noBtn">لا</button>
+    </div>
+</div>
+
+<!-- المحتوى الرئيسي -->
+<div id="mainContent">
+    <h1>Happy Valentine Day My Naghom ♥️✨</h1>
+    <div class="counter" id="loveCounter"></div>
+
+    <div class="game">
+        <h2>اختاري قلب ❤️</h2>
+        <span class="heart" onclick="pickHeart(1)">❤️</span>
+        <span class="heart" onclick="pickHeart(2)">❤️</span>
+        <span class="heart" onclick="pickHeart(3)">❤️</span>
+    </div>
+
+    <!-- كارت القلب الأول -->
+    <div class="card" id="card1">
+        <span class="closeCard" onclick="closeCard('card1')">×</span>
+        <div id="reasons"></div>
+        <div class="highlight">✨إنتي✨</div>
+    </div>
+
+    <!-- كارت القلب الثاني -->
+    <div class="card" id="card2">
+        <span class="closeCard" onclick="closeCard('card2')">×</span>
+        نغم انتي أهم وأجمل حاجة عندي<br>
+        فبرمجت كل ده عشان يبقى مفاجأة ليكي<br>
+        وعشان خاطر عيونك الحلوين دول<br>
+        كنت عايز أقولك إنك أجمل وأحلى حاجة دخلت حياتي،<br>
+        وإني عمري ما حبيت ولا هحب قدك،<br>
+        وإن مهما حصل هفضل بحبك<br>
+        أكتر من نفسي<br>
+        وأكتر من أي حاجة.<br>
+        كل عيد حب<br>
+        وإنتِ حبي ♥️✨<br>
+        بحبك ♥️✨
+    </div>
+
+    <!-- كارت القلب الثالث -->
+    <div class="card" id="card3">
+        <span class="closeCard" onclick="closeCard('card3')">×</span>
+        ربنا يخليكي ليا<br>
+        يا أجمل نعمة من ربنا ليا<br>
+        يا كل أعيادي<br>
+        وأهم حاجة في حياتي<br>
+        <span class="highlight">بحبك يا حبيبتي ♥️✨</span>
+    </div>
+</div>
+
+<!-- الموسيقى -->
+<audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const startScreen = document.getElementById('startScreen');
+const mainContent = document.getElementById('mainContent');
+const bgMusic = document.getElementById('bgMusic');
+const loveCounter = document.getElementById('loveCounter');
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+
+// ===== الخلفية قلوب بسيطة =====
+for(let i=0;i<15;i++){
+    const heart=document.createElement('div');
+    heart.className='floating-heart-bg';
+    heart.style.left=Math.random()*100+'vw';
+    heart.style.fontSize=(Math.random()*20+15)+'px';
+    heart.innerHTML='❤️';
+    startScreen.appendChild(heart);
+}
+
+// ===== زر لا يتحرك =====
+noBtn.addEventListener('mousemove',function(){
+    const x=Math.random()*80;
+    const y=Math.random()*60;
+    noBtn.style.transform=`translate(${x}px,${y}px)`;
+});
+
+// ===== زر آه طبعًا =====
+yesBtn.addEventListener('click',()=>{
+    startScreen.style.display='none';
+    mainContent.style.display='block';
+    bgMusic.play();
+    updateCounter();
+    setInterval(updateCounter,1000);
+});
+
+// ===== عداد الحب =====
+const startDate=new Date("2022-03-13T08:00:00");
+function updateCounter(){
+    const now=new Date();
+    const diff=now-startDate;
+    const days=Math.floor(diff/(1000*60*60*24));
+    const hours=Math.floor((diff/(1000*60*60))%24);
+    const minutes=Math.floor((diff/(1000*60))%60);
+    const seconds=Math.floor((diff/1000)%60);
+    loveCounter.innerHTML=`بحبك بقالنا ❤️<br>${days} يوم – ${hours} ساعة – ${minutes} دقيقة – ${seconds} ثانية`;
+}
+
+// ===== اختيار القلوب =====
+function pickHeart(num){
+    if(num===1){ showCard('card1'); }
+    else if(num===2){ showCard('card2'); }
+    else if(num===3){ showCard('card3'); }
+}
+
+// ===== عرض الكارت =====
+function showCard(id){
+    document.getElementById(id).style.display='block';
+}
+
+// ===== اغلاق الكارت =====
+function closeCard(id){
+    document.getElementById(id).style.display='none';
+}
+
+// ===== القلوب المتحركة للقلب الأول =====
+const reasons = [
+"بحبك عشان ابتسامتك",
+"بحبك عشان عيونك",
+"بحبك عشان طيبتك",
+"بحبك عشان قلبك الكبير",
+"بحبك عشان ضحكتك",
+"بحبك عشان حضورك",
+"بحبك عشان دمك الخفيف",
+"بحبك عشان حنيتك",
+"بحبك عشان صبرك",
+"بحبك عشان دعمك ليا",
+"بحبك عشان صدقك",
+"بحبك عشان رقتك",
+"بحبك عشان اهتمامك بيا",
+"بحبك عشان تفهميني",
+"بحبك عشان حنيتك في وقتي الصعب",
+"بحبك عشان نصايحك دايمًا مظبوطة",
+"بحبك عشان كل حاجة فيكي جميلة",
+"بحبك عشان وجودك معايا بيهون كل حاجة",
+"بحبك عشان كل حاجة بعملها معاكي ممتعة",
+"والسبب الأهم هو عشان إنتي"
+];
+
+let reasonContainer = document.getElementById('reasons');
+reasons.forEach((r,i)=>{
+    const div=document.createElement('div');
+    div.style.opacity=0;
+    div.innerHTML=r;
+    div.style.margin='5px 0';
+    div.style.color="#fff";
+    div.style.textShadow="0 0 8px #000";
+    reasonContainer.appendChild(div);
+    setTimeout(()=>{div.style.transition='1s'; div.style.opacity=1;},i*400);
+});
+</script>
+</body>
+</html>
